@@ -14,11 +14,13 @@ import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.crafting.ShapedArcaneRecipe;
 import thaumcraft.api.wands.WandRod;
 import thaumcraft.common.config.ConfigItems;
+import thaumcraft.common.items.wands.ItemWandCasting;
 
 public abstract class AbstractWandWrapper {
 
     private final WandDetails wandDetails;
     private final WandProps wandProps;
+    private final WandRod wandRod;
 
     private String research;
     /**
@@ -36,6 +38,7 @@ public abstract class AbstractWandWrapper {
                 "Can't find provided wand rod with id: " + getRodName()
                         + ". Be careful to register your custom rod before creating recipes.");
 
+        this.wandRod = wandRod;
         this.craftingRod = wandRod.getItem();
         this.research = wandRod.getResearch();
     }
@@ -46,6 +49,9 @@ public abstract class AbstractWandWrapper {
         NBTTagCompound wandNbt = writeNBT(cap);
 
         wand.setTagCompound(wandNbt);
+        if (ConfigItems.itemWandCasting instanceof ItemWandCasting wandCasting) {
+            wandCasting.setRod(wand, wandRod);
+        }
         wand.setItemDamage(getRecipeCost(cap));
 
         return wand;
