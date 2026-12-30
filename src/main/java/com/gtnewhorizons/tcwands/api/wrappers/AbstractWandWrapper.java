@@ -1,7 +1,6 @@
 package com.gtnewhorizons.tcwands.api.wrappers;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -45,11 +44,9 @@ public abstract class AbstractWandWrapper {
 
     public ItemStack getItem(CapWrapper cap) {
         ItemStack wand = new ItemStack(ConfigItems.itemWandCasting);
-
-        NBTTagCompound wandNbt = writeNBT(cap);
-
-        wand.setTagCompound(wandNbt);
-        ((ItemWandCasting) ConfigItems.itemWandCasting).setRod(wand, wandRod);
+        ItemWandCasting wandCasting = (ItemWandCasting) ConfigItems.itemWandCasting;
+        wandCasting.setRod(wand, wandRod);
+        wandCasting.setCap(wand, cap.getWandCap());
         wand.setItemDamage(getRecipeCost(cap));
 
         return wand;
@@ -80,14 +77,6 @@ public abstract class AbstractWandWrapper {
                 capItem,
                 'R',
                 craftingRod);
-    }
-
-    protected NBTTagCompound writeNBT(CapWrapper cap) {
-        NBTTagCompound wandNbt = new NBTTagCompound();
-        wandNbt.setString("rod", getRodName());
-        wandNbt.setString("cap", cap.getName());
-
-        return wandNbt;
     }
 
     public int getRecipeCost(CapWrapper cap) {
