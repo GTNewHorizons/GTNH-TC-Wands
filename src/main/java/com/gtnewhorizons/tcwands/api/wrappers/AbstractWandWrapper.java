@@ -49,9 +49,7 @@ public abstract class AbstractWandWrapper {
         NBTTagCompound wandNbt = writeNBT(cap);
 
         wand.setTagCompound(wandNbt);
-        if (ConfigItems.itemWandCasting instanceof ItemWandCasting wandCasting) {
-            wandCasting.setRod(wand, wandRod);
-        }
+        ((ItemWandCasting) ConfigItems.itemWandCasting).setRod(wand, wandRod);
         wand.setItemDamage(getRecipeCost(cap));
 
         return wand;
