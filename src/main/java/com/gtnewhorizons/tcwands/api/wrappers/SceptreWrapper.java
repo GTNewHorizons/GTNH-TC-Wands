@@ -1,7 +1,7 @@
 package com.gtnewhorizons.tcwands.api.wrappers;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagByte;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -28,11 +28,11 @@ public class SceptreWrapper extends AbstractWandWrapper {
     }
 
     @Override
-    protected NBTTagCompound writeNBT(CapWrapper cap) {
-        NBTTagCompound wandNbt = super.writeNBT(cap);
-        wandNbt.setByte("sceptre", (byte) 1);
+    public ItemStack getItem(CapWrapper cap) {
+        ItemStack wand = super.getItem(cap);
+        wand.setTagInfo("sceptre", new NBTTagByte((byte) 1));
 
-        return wandNbt;
+        return wand;
     }
 
     @Override

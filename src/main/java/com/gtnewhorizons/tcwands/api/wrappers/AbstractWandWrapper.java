@@ -1,7 +1,6 @@
 package com.gtnewhorizons.tcwands.api.wrappers;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -14,11 +13,13 @@ import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.crafting.ShapedArcaneRecipe;
 import thaumcraft.api.wands.WandRod;
 import thaumcraft.common.config.ConfigItems;
+import thaumcraft.common.items.wands.ItemWandCasting;
 
 public abstract class AbstractWandWrapper {
 
     private final WandDetails wandDetails;
     private final WandProps wandProps;
+    private final WandRod wandRod;
 
     private String research;
     /**
@@ -36,16 +37,16 @@ public abstract class AbstractWandWrapper {
                 "Can't find provided wand rod with id: " + getRodName()
                         + ". Be careful to register your custom rod before creating recipes.");
 
+        this.wandRod = wandRod;
         this.craftingRod = wandRod.getItem();
         this.research = wandRod.getResearch();
     }
 
     public ItemStack getItem(CapWrapper cap) {
         ItemStack wand = new ItemStack(ConfigItems.itemWandCasting);
-
-        NBTTagCompound wandNbt = writeNBT(cap);
-
-        wand.setTagCompound(wandNbt);
+        ItemWandCasting wandCasting = (ItemWandCasting) ConfigItems.itemWandCasting;
+        wandCasting.setRod(wand, wandRod);
+        wandCasting.setCap(wand, cap.getWandCap());
         wand.setItemDamage(getRecipeCost(cap));
 
         return wand;
@@ -76,14 +77,6 @@ public abstract class AbstractWandWrapper {
                 capItem,
                 'R',
                 craftingRod);
-    }
-
-    protected NBTTagCompound writeNBT(CapWrapper cap) {
-        NBTTagCompound wandNbt = new NBTTagCompound();
-        wandNbt.setString("rod", getRodName());
-        wandNbt.setString("cap", cap.getName());
-
-        return wandNbt;
     }
 
     public int getRecipeCost(CapWrapper cap) {
